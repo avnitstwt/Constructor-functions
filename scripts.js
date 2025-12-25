@@ -1,19 +1,32 @@
-console.log('hellow');
+class CreatePencil{
+    constructor(name,company,price,color){
+        this.name=name
+        this.company=company
+        this.price=price
+        this.color=color
+    }
+    erase(){
+            document.body.querySelectorAll('h1').forEach((elem)=>{
+                // console.log(elem.style.color);
+                
+                if(elem.style.color===this.color){
+                    elem.remove()
+                }
+            })
+        
+    }
 
-function CreatePencil(name, price, color, company) {
-    this.name = name
-    this.price = price
-    this.color = color
+    write(text){
+        let h1 = document.createElement('h1')
+        h1.textContent=text
+        h1.style.color=this.color
+        document.body.appendChild(h1)
+    }
+
+
 }
-CreatePencil.prototype.company = 'Abhya'
-CreatePencil.prototype.write = function (text) {
-    let h1 = document.createElement('h1')
-    h1.textContent = text   
-    h1.style.color = this.color
-    document.body.append(h1)
 
-}
 
-let pencil1 = new CreatePencil('natarj', 10, 'black', 'nataraj')
-let pencil2= new CreatePencil('Doms',10,'red','doms')
-let pencil3= new CreatePencil('Apsara',15,'yellow','normal')
+let p1 = new CreatePencil('nataraj','nataraj',10,'black')
+let p2 = new CreatePencil('apsara','apsara',10,'blue')
+let p3 = new CreatePencil('doms','doms',10,'red')
